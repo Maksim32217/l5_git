@@ -1,0 +1,11 @@
+import { BankTransaction } from './BankTransaction.js';
+
+const transaction1 = new BankTransaction("income", 1000, new Date("2024-10-01"), 10);
+const transaction2 = new BankTransaction("expense", 500, new Date("2024-10-02"), 5);
+
+const transactions = [transaction1, transaction2];
+
+transactions.forEach((transaction, index) => {
+  console.log(`Транзакция ${index + 1}:`);
+  transaction.show();
+});

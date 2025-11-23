@@ -1,0 +1,30 @@
+import { Transaction } from './Transaction.js';
+
+export class BankTransaction extends Transaction {
+  #bankFee;
+
+  constructor(type, amount, date, bankFee) {
+    super(type, amount, date);
+    this.#bankFee = bankFee;
+  }
+
+  get bankFee() {
+    return this.#bankFee;
+  }
+
+  set bankFee(value) {
+    if (typeof value === "number" && value >= 0) {
+      this.#bankFee = value;
+    } else {
+      console.error("Банковская комиссия должна быть неотрицательным числом");
+    }
+  }
+
+  show() {
+    console.log(`Тип: ${this.type}, Сумма: ${this.amount}, Дата: ${this.date.toLocaleDateString()}, Комиссия: ${this.#bankFee}`);
+  }
+
+  static clone(transaction) {
+    return new BankTransaction(transaction.type, transaction.amount, new Date(transaction.date), transaction.bankFee);
+  }
+}

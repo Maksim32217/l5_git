@@ -1,0 +1,70 @@
+export class Transaction {
+  #type;
+  #amount;
+  #date;
+
+  constructor(type, amount, date) {
+    this.#type = type;
+    this.#amount = amount;
+    this.#date = date;
+  }
+
+  get type() {
+    return this.#type;
+  }
+
+  get amount() {
+    return this.#amount;
+  }
+
+  get date() {
+    return this.#date;
+  }
+
+  set type(value) {
+    if (value === "income" || value === "expense") {
+      this.#type = value;
+    } else {
+      console.error("Тип должен быть 'income' или 'expense'");
+    }
+  }
+
+  set amount(value) {
+    if (typeof value === "number" && value > 0) {
+      this.#amount = value;
+    } else {
+      console.error("Сумма должна быть положительным числом");
+    }
+  }
+
+  set date(value) {
+    if (value instanceof Date) {
+      this.#date = value;
+    } else {
+      console.error("Дата должна быть объектом Date");
+    }
+  }
+
+  show() {
+    console.log(`Тип: ${this.#type}, Сумма: ${this.#amount}, Дата: ${this.#date.toLocaleDateString()}`);
+  }
+
+  delete() {
+    Object.keys(this).forEach(key => {
+      delete this[key];
+    });
+    console.log("Экземпляр удален");
+  }
+
+  copy() {
+    return this;
+  }
+
+  #reverseTransaction() {
+    this.#type = this.#type === "income" ? "expense" : "income";
+  }
+
+  static clone(transaction) {
+    return new Transaction(transaction.#type, transaction.#amount, new Date(transaction.#date));
+  }
+}
